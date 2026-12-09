@@ -1,106 +1,49 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f7fb" />
-    <meta name="description" content="A simple, thoughtful to-do list that saves your tasks in your browser." />
-    <title>Daylight — your to-do list</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#" aria-label="Daylight home">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>daylight</span>
-        </a>
-        <div class="nav-label">YOUR SPACE</div>
-        <nav class="filter-nav" aria-label="Task filters">
-          <button class="nav-item active" type="button" data-filter="all" aria-current="page">
-            <span class="nav-icon" aria-hidden="true">▤</span><span>All tasks</span><span class="nav-count" id="all-count">0</span>
-          </button>
-          <button class="nav-item" type="button" data-filter="active">
-            <span class="nav-icon" aria-hidden="true">◷</span><span>Upcoming</span><span class="nav-count" id="active-count">0</span>
-          </button>
-          <button class="nav-item" type="button" data-filter="completed">
-            <span class="nav-icon" aria-hidden="true">✓</span><span>Completed</span><span class="nav-count" id="completed-count">0</span>
-          </button>
-        </nav>
-        <div class="sidebar-note">
-          <div class="note-spark" aria-hidden="true">✦</div>
-          <p class="note-title">One thing at a time.</p>
-          <p class="note-copy">Small steps still move you forward.</p>
-        </div>
-        <div class="sidebar-footer"><span class="save-dot" aria-hidden="true"></span> Saved on this device</div>
-      </aside>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <meta name="description" content="A polished demo banking dashboard for viewing accounts and simulated transactions.">
+  <title>Northstar — Online Banking Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Northstar home"><span class="brand-mark" aria-hidden="true">N</span><span>northstar<span class="brand-period">.</span></span></a>
+      <p class="nav-label">BANKING</p>
+      <nav class="main-nav" aria-label="Banking">
+        <a class="nav-item active" href="#overview" data-nav="overview"><span class="nav-icon" aria-hidden="true">▦</span>Overview</a>
+        <a class="nav-item" href="#transactions" data-nav="transactions"><span class="nav-icon" aria-hidden="true">⇄</span>Transactions</a>
+        <a class="nav-item" href="#accounts" data-nav="accounts"><span class="nav-icon" aria-hidden="true">▣</span>My accounts</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="help-card"><span class="help-icon" aria-hidden="true">✦</span><strong>Here when you need us.</strong><p>This is a demo experience. No real money moves here.</p><a href="#demo-note">About this demo <span aria-hidden="true">→</span></a></div>
+      <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-copy"><strong>Jordan Davis</strong><span>Personal account</span></div><button id="profile-menu" class="more-button" type="button" aria-label="Profile options">···</button></div>
+    </aside>
 
-      <main class="main-content">
-        <header class="topbar">
-          <div class="date-label" id="today-label"></div>
-          <div class="topbar-right"><span class="local-label"><span class="save-dot" aria-hidden="true"></span> Private &amp; local</span></div>
-        </header>
+    <main class="main-content" id="overview">
+      <header class="topbar"><div><p class="date-label" id="today-label"></p><p class="greeting">Good morning, Jordan <span aria-hidden="true">☀</span></p></div><div class="topbar-actions"><span class="demo-pill"><span class="status-dot"></span> Demo environment</span><button class="icon-button notification-button" type="button" aria-label="Notifications">♧<span class="notification-dot"></span></button><button class="avatar top-avatar" type="button" aria-label="Jordan Davis profile">JD</button></div></header>
 
-        <section class="welcome" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">A LITTLE MORE FOCUS</p>
-            <h1 id="page-title">Make room for <span>what matters.</span></h1>
-            <p class="welcome-copy">A clear mind starts with a clear list.</p>
-          </div>
-          <div class="welcome-illustration" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="illustration-star star-one">✦</span><span class="illustration-star star-two">✧</span></div>
-        </section>
+      <section class="hero-grid" aria-label="Account summary">
+        <article class="balance-card"><div class="balance-card-top"><div><p class="card-label">TOTAL BALANCE <button id="toggle-balance" class="eye-button" type="button" aria-label="Hide balance" aria-pressed="false">◉</button></p><p class="total-balance" id="total-balance">$0.00</p></div><span class="balance-change" id="balance-change">↗ &nbsp;This month</span></div><div class="balance-footer"><div><span class="card-muted">Across your accounts</span><strong id="account-count">0 accounts</strong></div><div class="balance-illustration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+        <article class="quick-card"><div class="section-title-row"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Make a move</h2></div><span class="action-spark" aria-hidden="true">✳</span></div><div class="quick-actions"><button class="quick-action" type="button" data-action="transfer"><span class="quick-icon transfer-icon">⇄</span><span>Transfer</span></button><button class="quick-action" type="button" data-action="deposit"><span class="quick-icon deposit-icon">↓</span><span>Add funds</span></button><button class="quick-action" type="button" data-action="withdraw"><span class="quick-icon withdraw-icon">↑</span><span>Withdraw</span></button></div><p class="quick-footnote">Demo actions only — no real money moves.</p></article>
+      </section>
 
-        <section class="task-section" aria-labelledby="tasks-heading">
-          <div class="section-heading">
-            <div><p class="eyebrow">YOUR DAY, YOUR PACE</p><h2 id="tasks-heading">Tasks <span class="heading-count" id="heading-count">0</span></h2></div>
-            <button class="clear-button" id="clear-completed" type="button" hidden>Clear completed</button>
-          </div>
+      <section class="accounts-section" id="accounts" aria-labelledby="accounts-heading"><div class="section-heading"><div><p class="eyebrow">YOUR MONEY, AT A GLANCE</p><h2 id="accounts-heading">Your accounts <span class="heading-count" id="account-heading-count">0</span></h2></div><button class="text-button" type="button" data-action="accounts">View details <span aria-hidden="true">→</span></button></div><div class="account-grid" id="account-grid"></div></section>
 
-          <form class="add-form" id="add-form">
-            <span class="add-plus" aria-hidden="true">＋</span>
-            <label class="visually-hidden" for="task-input">Add a task</label>
-            <input id="task-input" name="title" type="text" placeholder="What needs to get done?" maxlength="160" autocomplete="off" required />
-            <label class="visually-hidden" for="due-date">Due date</label>
-            <input id="due-date" name="dueDate" type="date" aria-label="Due date (optional)" />
-            <label class="visually-hidden" for="priority">Priority</label>
-            <select id="priority" name="priority" aria-label="Task priority">
-              <option value="normal">Normal</option><option value="high">Important</option><option value="low">Whenever</option>
-            </select>
-            <button class="add-button" type="submit"><span>＋</span> Add task</button>
-          </form>
+      <section class="transactions-section" id="transactions" aria-labelledby="transactions-heading"><div class="section-heading transaction-heading"><div><p class="eyebrow">THE LATEST</p><h2 id="transactions-heading">Recent activity</h2></div><div class="transaction-tools"><label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search transactions</span><input id="transaction-search" type="search" placeholder="Search activity"></label><button id="export-button" class="outline-button" type="button"><span aria-hidden="true">↧</span> Export</button></div></div><div class="transaction-table-wrap"><table class="transaction-table"><thead><tr><th scope="col">TRANSACTION</th><th scope="col">DATE</th><th scope="col">ACCOUNT</th><th scope="col">STATUS</th><th scope="col" class="amount-heading">AMOUNT</th></tr></thead><tbody id="transaction-list"></tbody></table><div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><strong>No transactions found</strong><p>Try a different search, or make a demo transaction.</p></div></div><div class="table-footer"><span id="transaction-count">Showing 0 transactions</span><button class="text-button" id="show-all-button" type="button">Show all activity <span aria-hidden="true">→</span></button></div></section>
 
-          <div class="list-toolbar">
-            <div class="list-tabs" role="group" aria-label="Filter tasks">
-              <button type="button" class="tab active" data-filter="all" aria-pressed="true">Everything</button>
-              <button type="button" class="tab" data-filter="active" aria-pressed="false">To do</button>
-              <button type="button" class="tab" data-filter="completed" aria-pressed="false">Done</button>
-            </div>
-            <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search tasks</span><input id="search-input" type="search" placeholder="Find a task" /></label>
-          </div>
+      <footer class="page-footer" id="demo-note"><span>Northstar demo banking</span><span><span class="status-dot"></span> Demo data stored in this browser only</span><button id="reset-demo" type="button">Reset demo data</button></footer>
+    </main>
+  </div>
 
-          <div id="task-list" class="task-list" aria-live="polite" aria-relevant="additions removals text"></div>
-          <div id="empty-state" class="empty-state">
-            <div class="empty-icon" aria-hidden="true">✧</div>
-            <h3 id="empty-title">A fresh start.</h3>
-            <p id="empty-copy">Add your first task above and take it one step at a time.</p>
-          </div>
-          <p class="storage-note"><span aria-hidden="true">♧</span> Your list is stored in this browser, just for you.</p>
-        </section>
-      </main>
-    </div>
-
-    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
-      <form id="edit-form" method="dialog">
-        <div class="dialog-header"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="edit-title">Edit task</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
-        <label for="edit-input">Task</label><input id="edit-input" name="title" maxlength="160" required />
-        <div class="dialog-fields"><div><label for="edit-date">Due date</label><input id="edit-date" name="dueDate" type="date" /></div><div><label for="edit-priority">Priority</label><select id="edit-priority" name="priority"><option value="normal">Normal</option><option value="high">Important</option><option value="low">Whenever</option></select></div></div>
-        <div class="dialog-actions"><button class="cancel-button" type="button" id="cancel-edit">Cancel</button><button class="add-button" type="submit">Save changes</button></div>
-      </form>
-    </dialog>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </body>
+  <dialog id="action-dialog" class="action-dialog" aria-labelledby="dialog-title"><form id="action-form"><div class="dialog-top"><div><p class="eyebrow" id="dialog-eyebrow">DEMO TRANSACTION</p><h2 id="dialog-title">Transfer funds</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Close dialog">×</button></div><p class="dialog-description" id="dialog-description">Move money between your demo accounts.</p><label for="action-amount">Amount</label><div class="amount-input"><span>$</span><input id="action-amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00" required inputmode="decimal"></div><div class="form-row"><div><label for="from-account">From account</label><select id="from-account" name="from" required></select></div><div id="to-account-wrap"><label for="to-account">To account</label><select id="to-account" name="to" required></select></div></div><label for="action-note">Note <span class="optional">Optional</span></label><input id="action-note" name="note" type="text" maxlength="60" placeholder="What is this for?" autocomplete="off"><p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button class="cancel-button" id="cancel-action" type="button">Cancel</button><button class="primary-button" id="submit-action" type="submit">Review transaction</button></div><p class="dialog-disclaimer">For demonstration only. This does not connect to a financial institution.</p></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
